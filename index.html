@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harbor Dental – Gentle gum and implant care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfdfc;--bg2:#eaf6f3;--ink:#0b2e33;--mut:#4d6b6e;--pri:#0f766e;--pri-ink:#fff;--acc:#f5a524;--card:#fff;--line:#d3e6e2;--dark:#0b2e33;--dark-ink:#e9f6f4;
+--ff-h:"Fraunces",Georgia,serif;--ff-b:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--r:18px;--max:1140px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081b1e;--bg2:#0d2a2e;--ink:#e9f6f4;--mut:#9dbcbc;--pri:#2cc4b5;--pri-ink:#062326;--card:#0f2f33;--line:#1d4448;--dark:#04110f;--dark-ink:#e9f6f4}}
+:root[data-theme="dark"]{--bg:#081b1e;--bg2:#0d2a2e;--ink:#e9f6f4;--mut:#9dbcbc;--pri:#2cc4b5;--pri-ink:#062326;--card:#0f2f33;--line:#1d4448;--dark:#04110f;--dark-ink:#e9f6f4}
+html{scroll-behavior:smooth;scroll-padding-top:calc(90px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--ff-b);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--ff-h);line-height:1.12;margin:0 0 .5em;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,5.5vw,4.2rem)}h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}h3{font-size:1.25rem}
+p{margin:0 0 1em}a{color:inherit}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:20px}
+section{padding-block:clamp(56px,8vw,96px)}
+.alt{background:var(--bg2)}
+.lead{color:var(--mut);max-width:60ch}
+.head{max-width:640px;margin-bottom:40px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid var(--pri);background:var(--pri);color:var(--pri-ink);cursor:pointer;font:700 16px var(--ff-b);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* 1 top bar + header */
+.top{background:var(--dark);color:var(--dark-ink);font-size:14px}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;padding-block:8px;flex-wrap:wrap}
+.top a{text-decoration:none;margin-inline-end:16px}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid transparent;transition:.2s}
+header.nav.stuck{border-color:var(--line);box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:10px;font:700 1.35rem var(--ff-h);text-decoration:none}
+.logo svg{width:32px;height:32px;color:var(--pri)}
+.menu{display:flex;align-items:center;gap:26px}
+.menu a{text-decoration:none;font-weight:500}.menu a:hover{color:var(--pri)}.menu a.btn:hover{color:var(--pri-ink)}
+.burger{display:none;background:none;border:0;color:var(--ink);padding:8px;cursor:pointer}
+.burger svg{width:28px;height:28px}
+/* 2 hero */
+.hero{padding-block:clamp(40px,7vw,88px);background:radial-gradient(900px 500px at 85% 0,var(--bg2),transparent)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+.proof{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:15px}
+.stars{color:var(--acc);letter-spacing:2px}
+.photo{aspect-ratio:4/5;border-radius:220px 220px var(--r) var(--r);background:linear-gradient(160deg,var(--pri),#0b2e33);display:grid;place-items:center;color:#fff;text-align:center;position:relative;padding:24px}
+.photo span{font:500 .95rem var(--ff-b);opacity:.85;max-width:20ch}
+.float{position:absolute;background:var(--card);color:var(--ink);border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:14px;line-height:1.3}
+.float b{display:block;font-size:1.2rem}
+.photo{overflow:visible}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:inherit;display:block}
+.side-img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r);margin-top:12px;display:block}
+.f1{inset-inline-start:-24px;bottom:18%}.f2{inset-inline-end:-12px;top:14%}
+/* 3 trust */
+.trust{padding-block:28px;border-block:1px solid var(--line)}
+.trust ul{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 28px;list-style:none;margin:0;padding:0;color:var(--mut);font-weight:500}
+.trust li::before{content:"✓ ";color:var(--pri);font-weight:700}
+/* grids */
+.grid{display:grid;gap:22px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--bg2);display:grid;place-items:center;font-size:24px;margin-bottom:16px}
+.card p{color:var(--mut);margin:0}
+.card a.more{display:inline-block;margin-top:14px;font-weight:700;color:var(--pri);text-decoration:none}
+/* 5 about */
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.split .photo{border-radius:var(--r);aspect-ratio:1}
+.checks{list-style:none;padding:0;margin:20px 0}.checks li{padding-inline-start:30px;position:relative;margin-bottom:10px}
+.checks li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--pri);font-weight:700}
+/* 6 stats */
+.stats{background:var(--dark);color:var(--dark-ink);padding-block:56px}
+.stats .grid{text-align:center}.stats b{display:block;font:700 clamp(2.2rem,5vw,3.4rem) var(--ff-h);color:var(--acc)}
+.stats span{opacity:.8}
+/* 7 process */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{padding-top:20px;border-top:3px solid var(--pri)}
+.step::before{counter-increment:s;content:"Step " counter(s);font-weight:700;color:var(--pri);display:block;margin-bottom:6px}
+.step p{color:var(--mut)}
+/* 9 team */
+.team .photo{aspect-ratio:1;border-radius:var(--r);margin-bottom:14px;font:700 2.4rem var(--ff-h)}
+.team h3{margin:0}.team p{color:var(--mut);margin:0;font-size:15px}
+/* 10 pricing */
+.price .card{display:flex;flex-direction:column}
+.price .hot{border:2px solid var(--pri);position:relative}
+.tag{position:absolute;top:-14px;inset-inline-start:24px;background:var(--acc);color:#2b1c00;font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px}
+.amt{font:700 2.4rem var(--ff-h);margin:6px 0 14px}.amt small{font:400 15px var(--ff-b);color:var(--mut)}
+.price ul{list-style:none;padding:0;margin:0 0 22px;flex:1}.price li{padding:6px 0;color:var(--mut)}
+.price li::before{content:"✓ ";color:var(--pri);font-weight:700}
+.price .btn{justify-content:center}
+/* 11 testimonials */
+.slider{position:relative;overflow:hidden}
+.track{display:flex;transition:transform .45s ease}
+.slide{min-width:100%;padding:8px}
+.quote{max-width:760px;margin:auto;text-align:center}
+.quote p{font:500 clamp(1.3rem,2.6vw,1.8rem)/1.4 var(--ff-h);margin-bottom:18px}
+.dots{display:flex;gap:10px;justify-content:center;margin-top:22px;align-items:center}
+.dots button{width:12px;height:12px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0}
+.dots button[aria-current="true"]{background:var(--pri);width:30px;border-radius:99px}
+.arr{background:var(--card);border:1px solid var(--line);color:var(--ink);width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:18px}
+/* 12 faq */
+.faq{max-width:780px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font:700 1.1rem var(--ff-b);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--pri);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);margin:12px 0 0}
+/* 13 booking */
+.book{background:var(--dark);color:var(--dark-ink)}
+.book .lead{color:var(--dark-ink);opacity:.8}
+.formcard{background:var(--card);color:var(--ink);border-radius:var(--r);padding:30px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:500;font-size:14px;margin-bottom:14px}
+input,select,textarea{width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:400 16px var(--ff-b)}
+input.bad,select.bad{border-color:#d64545}
+.err{color:#d64545;font-size:13px;min-height:1em;display:block;margin-top:4px}
+.ok{display:none;text-align:center;padding:30px 0}.ok h3{color:var(--pri)}
+.formcard.sent form{display:none}.formcard.sent .ok{display:block}
+/* 14 footer */
+footer{background:var(--dark);color:var(--dark-ink);padding-block:56px 100px;border-top:1px solid #1d4448}
+footer .grid{grid-template-columns:1.4fr 1fr 1fr 1.2fr}
+footer a{display:block;text-decoration:none;opacity:.8;margin-bottom:8px}footer a:hover{opacity:1}
+footer h3{font-size:1.05rem}
+.copy{margin-top:36px;padding-top:20px;border-top:1px solid #1d4448;font-size:14px;opacity:.7}
+/* floating actions */
+.wa{position:fixed;inset-inline-end:18px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.25);z-index:60}
+.mbar{display:none}
+@media (max-width:900px){
+.hero .wrap,.split{grid-template-columns:1fr}.g3,.g4,.steps{grid-template-columns:1fr 1fr}footer .grid{grid-template-columns:1fr 1fr}
+.photo{max-width:380px;margin-inline:auto}.f1{inset-inline-start:0}.f2{inset-inline-end:0}
+.burger{display:block}
+.menu{position:absolute;inset-inline:0;top:74px;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;border-bottom:1px solid var(--line);display:none}
+.menu.open{display:flex}.menu a{padding:14px 0;border-bottom:1px solid var(--line)}.menu .btn{margin-top:14px;justify-content:center;border-bottom:2px solid var(--pri)}
+.mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset-inline:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:55}
+.mbar .btn{justify-content:center;padding:12px}
+}
+@media (max-width:560px){.g3,.g4,.steps,.row,footer .grid{grid-template-columns:1fr}.top .wrap>span:last-child{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* chat widget */
+.chat-fab{position:fixed;inset-inline-end:18px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;border:0;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.25);z-index:60}
+.chat-fab svg{width:26px;height:26px}
+.chat{display:none;position:fixed;inset-inline-end:18px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 36px));height:min(560px,calc(100vh - 120px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 20px 50px rgba(0,0,0,.28);z-index:70;flex-direction:column;overflow:hidden}
+.chat.open{display:flex}
+.chat-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:var(--dark);color:var(--dark-ink)}
+.chat-top small{display:block;opacity:.75;font-size:12px}
+.chat-top button{background:none;border:0;color:inherit;font-size:20px;cursor:pointer;padding:4px 8px}
+.chat-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45;white-space:pre-line}
+.msg.bot{background:var(--bg2);align-self:flex-start;border-end-start-radius:4px}
+.msg.me{background:var(--pri);color:var(--pri-ink);align-self:flex-end;border-end-end-radius:4px}
+.msg.typing{opacity:.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
+.chips button{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:7px 13px;font:500 14px var(--ff-b);cursor:pointer}
+.chips button:hover{border-color:var(--pri);color:var(--pri)}
+.chat form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.chat form input{margin:0;flex:1;padding:11px 14px;border-radius:99px}
+.chat form .btn{padding:10px 18px}
+.chat-note{margin:0;padding:0 14px 10px;font-size:12px;color:var(--mut);text-align:center}
+@media (max-width:900px){.chat-fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))}.chat{inset-inline:10px;width:auto;bottom:10px;height:min(75vh,580px)}}
+</style>
+</head>
+<body>
+
+<!-- 1. Top bar + sticky header -->
+<div class="top"><div class="wrap"><span><a href="tel:+10000000000">📞 (000) 000-0000</a><a href="mailto:hello@harbordental.example">✉ hello@harbordental.example</a></span><span>Open Mon–Sat, 8am–7pm</span></div></div>
+<header class="nav" id="nav"><div class="wrap">
+<a class="logo" href="#top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M16 7c-3-3-10-2-10 5 0 6 3 8 4 13 .4 2 2.600 2 3-.5.4-2.500 1-5 3-5s2.600 2.500 3 5c.4 2.500 2.600 2.500 3 .5 1-5 4-7 4-13 0-7-7-8-10-5z"/></svg>Harbor Dental</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="menu" id="menu" aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#process">How it works</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a class="btn" href="#book">Book a visit</a></nav>
+</div></header>
+
+<main id="top">
+<!-- 2. Hero -->
+<section class="hero"><div class="wrap">
+<div>
+<h1>Healthy gums. Stronger teeth. A visit you won’t dread.</h1>
+<p class="lead">Specialist gum care and dental implants from a calm, patient-first team. Most new patients are seen within 48 hours.</p>
+<div class="cta"><a class="btn" href="#book">Book a visit</a><a class="btn ghost" href="#process">See how it works</a></div>
+<div class="proof"><span class="stars">★★★★★</span><span><b>4.9</b> from 1,000+ Google reviews</span></div>
+</div>
+<div class="photo"><img src="img-2.jpg" alt="Smiling patient at Harbor Dental" fetchpriority="high">
+<div class="float f1"><b>15+ years</b>of specialist care</div><div class="float f2"><b>Same-week</b>appointments</div></div>
+</div></section>
+
+<!-- 3. Trust bar -->
+<div class="trust"><div class="wrap"><ul><li>Board-certified specialists</li><li>Digital 3D scanning</li><li>Insurance and payment plans</li><li>Emergency slots every day</li></ul></div></div>
+
+<!-- 4. Services -->
+<section id="services"><div class="wrap">
+<div class="head"><h2>Care for every stage of your smile</h2><p class="lead">From routine cleanings to full implant restoration, everything happens under one roof.</p></div>
+<div class="grid g3">
+<article class="card"><div class="ico">🦷</div><h3>Gum disease treatment</h3><p>Gentle deep cleaning and laser therapy to stop gum disease early and protect your teeth.</p><a class="more" href="#book">Book this</a></article>
+<article class="card"><div class="ico">🔩</div><h3>Dental implants</h3><p>Permanent replacements that look, feel and work like natural teeth, planned with 3D imaging.</p><a class="more" href="#book">Book this</a></article>
+<article class="card"><div class="ico">✨</div><h3>Teeth whitening</h3><p>Safe, dentist-supervised whitening that lifts several shades in a single visit.</p><a class="more" href="#book">Book this</a></article>
+<article class="card"><div class="ico">🛡️</div><h3>Check-ups and cleaning</h3><p>Preventive visits that catch small problems before they become expensive ones.</p><a class="more" href="#book">Book this</a></article>
+<article class="card"><div class="ico">😁</div><h3>Clear aligners</h3><p>Nearly invisible straightening with digital progress tracking from your phone.</p><a class="more" href="#book">Book this</a></article>
+<article class="card"><div class="ico">🚑</div><h3>Emergency dentistry</h3><p>Toothache, a broken tooth or swelling? Call us and we’ll see you the same day.</p><a class="more" href="tel:+10000000000">Call now</a></article>
+</div></div></section>
+
+<!-- 5. About -->
+<section id="about" class="alt"><div class="wrap split">
+<div class="photo"><img src="img-2.jpg" alt="Dr. Amelia Hart, periodontist" loading="lazy"></div>
+<div>
+<h2>Meet Dr. Amelia Hart</h2>
+<p class="lead">Dr. Hart is a specialist periodontist who has placed more than 3,000 implants and treated thousands of gum conditions. She explains every step before she starts.</p>
+<ul class="checks"><li>Postgraduate specialist training in periodontics and implantology</li><li>Modern, low-discomfort techniques and sedation options</li><li>Clear written treatment plans with no surprise costs</li></ul>
+<a class="btn" href="#book">Meet her in person</a>
+</div></div></section>
+
+<!-- 6. Stats -->
+<div class="stats"><div class="wrap grid g4">
+<div><b data-n="15" data-s="+">0</b><span>Years of experience</span></div>
+<div><b data-n="3000" data-s="+">0</b><span>Implants placed</span></div>
+<div><b data-n="1850" data-s="+">0</b><span>Happy patients</span></div>
+<div><b data-n="98" data-s="%">0</b><span>Would recommend us</span></div>
+</div></div>
+
+<!-- 7. Process -->
+<section id="process"><div class="wrap">
+<div class="head"><h2>Three simple steps to better oral health</h2></div>
+<div class="steps">
+<div class="step"><h3>Book your visit</h3><p>Choose a time online or by phone. We confirm within one working hour.</p></div>
+<div class="step"><h3>Get a clear plan</h3><p>We scan, examine and explain your options and costs in plain language.</p></div>
+<div class="step"><h3>Smile with confidence</h3><p>Comfortable treatment, then regular check-ins to keep results lasting.</p></div>
+</div></div></section>
+
+<!-- 8. Why us -->
+<section class="alt"><div class="wrap">
+<div class="head"><h2>Why patients choose Harbor Dental</h2></div>
+<div class="grid g4">
+<div class="card"><h3>Pain-free approach</h3><p>Numbing gel, gentle tools and sedation if you need it.</p></div>
+<div class="card"><h3>Latest technology</h3><p>3D scans and digital planning for precise, faster results.</p></div>
+<div class="card"><h3>Upfront pricing</h3><p>You see the full cost before anything begins.</p></div>
+<div class="card"><h3>Flexible hours</h3><p>Early mornings, evenings and Saturday appointments.</p></div>
+</div></div></section>
+
+<!-- 9. Team -->
+<section class="team"><div class="wrap">
+<div class="head"><h2>The people looking after you</h2></div>
+<div class="grid g4">
+<div><div class="photo"><img src="img-2.jpg" alt="Dr. Amelia Hart" loading="lazy"></div><h3>Dr. Amelia Hart</h3><p>Periodontist and implant specialist</p></div>
+<div><div class="photo"><img src="img-1.jpg" alt="Dr. Rayan Khalid" loading="lazy"></div><h3>Dr. Rayan Khalid</h3><p>General and cosmetic dentist</p></div>
+<div><div class="photo"><img src="img-3.jpg" alt="Sofia Marin" loading="lazy"></div><h3>Sofia Marin</h3><p>Dental hygienist</p></div>
+<div><div class="photo"><img src="img-4.jpg" alt="James Lowe" loading="lazy"></div><h3>James Lowe</h3><p>Patient care coordinator</p></div>
+</div></div></section>
+
+<!-- 10. Pricing -->
+<section id="pricing" class="alt price"><div class="wrap">
+<div class="head"><h2>Clear prices, no surprises</h2><p class="lead">Starting prices shown. Your exact quote comes after your first consultation.</p></div>
+<div class="grid g3">
+<div class="card"><h3>Consultation</h3><div class="amt">$49</div><ul><li>Full exam and digital X-rays</li><li>Personal treatment plan</li><li>Fully credited to treatment</li></ul><a class="btn ghost" href="#book">Book consultation</a></div>
+<div class="card hot"><span class="tag">Most booked</span><h3>Gum care programme</h3><div class="amt">$289 <small>per visit</small></div><ul><li>Deep cleaning and gum therapy</li><li>Laser-assisted treatment</li><li>Home-care plan and follow-up</li></ul><a class="btn" href="#book">Book this plan</a></div>
+<div class="card"><h3>Single implant</h3><div class="amt">$1,950</div><ul><li>3D-guided placement</li><li>Crown included</li><li>Monthly payment plans</li></ul><a class="btn ghost" href="#book">Ask about implants</a></div>
+</div></div></section>
+
+<!-- 11. Testimonials -->
+<section id="reviews"><div class="wrap">
+<div class="head" style="margin-inline:auto;text-align:center"><h2>What our patients say</h2></div>
+<div class="slider" id="slider" aria-roledescription="carousel"><div class="track" id="track">
+<div class="slide"><div class="quote"><p>“Every step was explained clearly. I walked in nervous and left wondering why I waited so long.”</p><b>Sarah M.</b><div class="stars">★★★★★</div></div></div>
+<div class="slide"><div class="quote"><p>“Dr. Hart saved a tooth two other dentists wanted to pull. Calm, honest and brilliant.”</p><b>David R.</b><div class="stars">★★★★★</div></div></div>
+<div class="slide"><div class="quote"><p>“My implant feels completely natural. The team follows up and genuinely cares.”</p><b>Jennifer L.</b><div class="stars">★★★★★</div></div></div>
+</div>
+<div class="dots"><button class="arr" id="prev" aria-label="Previous review">←</button><span id="dots" style="display:flex;gap:10px"></span><button class="arr" id="next" aria-label="Next review">→</button></div>
+</div></div></section>
+
+<!-- 12. FAQ -->
+<section id="faq" class="alt"><div class="wrap faq">
+<div class="head"><h2>Questions we hear most</h2></div>
+<details><summary>Will treatment hurt?</summary><p>We use numbing gel, local anaesthetic and gentle techniques. Sedation is available if you’re anxious.</p></details>
+<details><summary>Do you accept insurance?</summary><p>Yes. We work with most major providers and can file claims for you. We also offer monthly payment plans.</p></details>
+<details><summary>How long does an implant take?</summary><p>Placement is usually one visit. Healing takes a few months before your final crown is fitted.</p></details>
+<details><summary>Can I get an emergency appointment?</summary><p>Yes. We keep slots free every day for urgent pain, swelling or broken teeth. Call us first.</p></details>
+<details><summary>What should I bring to my first visit?</summary><p>Photo ID, your insurance card if you have one, and a list of any medications you take.</p></details>
+</div></section>
+
+<!-- 13. Booking form -->
+<section id="book" class="book"><div class="wrap split" style="grid-template-columns:1fr 1fr">
+<div><h2>Book your visit</h2><p class="lead">Fill in the form and we’ll confirm your appointment within one working hour. Prefer to talk? Call (000) 000-0000.</p>
+<ul class="checks"><li>No obligation, no pressure</li><li>Evening and Saturday slots</li><li>Your details stay private</li></ul><img class="side-img" src="img-6.jpg" alt="Harbor Dental clinic" loading="lazy"></div>
+<div class="formcard" id="fc">
+<form id="form" novalidate>
+<label>Full name<input name="name" autocomplete="name" required><span class="err"></span></label>
+<div class="row"><label>Phone<input name="phone" type="tel" autocomplete="tel" required><span class="err"></span></label>
+<label>Email<input name="email" type="email" autocomplete="email" required><span class="err"></span></label></div>
+<div class="row"><label>Treatment<select name="svc" required><option value="">Choose one</option><option>Gum disease treatment</option><option>Dental implants</option><option>Whitening</option><option>Check-up and cleaning</option><option>Clear aligners</option><option>Emergency</option></select><span class="err"></span></label>
+<label>Preferred date<input name="date" type="date" id="date" required><span class="err"></span></label></div>
+<label>Anything we should know? (optional)<textarea name="note" rows="3"></textarea></label>
+<button class="btn" type="submit" style="width:100%;justify-content:center">Request appointment</button>
+</form>
+<div class="ok" role="status"><h3>Request received</h3><p id="okmsg">We’ll call you within one working hour to confirm.</p></div>
+</div></div></section>
+</main>
+
+<!-- 14. Footer -->
+<footer><div class="wrap">
+<div class="grid">
+<div><a class="logo" href="#top" style="opacity:1">Harbor Dental</a><p style="opacity:.75;max-width:30ch">Specialist gum and implant care in a calm, modern clinic.</p></div>
+<div><h3>Explore</h3><a href="#services">Services</a><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+<div><h3>Contact</h3><a href="tel:+10000000000">(000) 000-0000</a><a href="mailto:hello@harbordental.example">hello@harbordental.example</a><a href="#book">Book online</a></div>
+<div><h3>Find us</h3><p style="opacity:.8;margin:0">123 Main Street, Your City<br>Mon–Sat, 8am–7pm<br>Free parking on site</p></div>
+</div>
+<div class="copy">© <span id="yr"></span> Harbor Dental. All rights reserved. · Privacy policy · Terms</div>
+</div></footer>
+
+<button class="chat-fab" id="cfab" aria-label="Chat with us" aria-expanded="false" aria-controls="cpanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20l1-4.500A8 8 0 1 1 21 12z"/></svg></button>
+<div class="chat" id="cpanel" role="dialog" aria-label="Harbor Dental assistant">
+<div class="chat-top"><div><b>Harbor Assistant</b><small>Replies instantly</small></div><button id="cclose" type="button" aria-label="Close chat">✕</button></div>
+<div class="chat-log" id="clog" role="log" aria-live="polite"></div>
+<div class="chips" id="cchips"></div>
+<form id="cform"><input id="cin" placeholder="Type your question…" autocomplete="off" aria-label="Your message"><button class="btn" type="submit">Send</button></form>
+<p class="chat-note">Automated assistant. It can’t give medical advice.</p>
+</div>
+<div class="mbar"><a class="btn ghost" href="tel:+10000000000">Call</a><a class="btn" href="#book">Book a visit</a></div>
+
+<script>
+(function(){
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+$("#yr").textContent=new Date().getFullYear();
+/* sticky header shadow + mobile menu */
+var nav=$("#nav"),menu=$("#menu"),bg=$("#burger");
+addEventListener("scroll",function(){nav.classList.toggle("stuck",scrollY>10)},{passive:true});
+bg.addEventListener("click",function(){var o=menu.classList.toggle("open");bg.setAttribute("aria-expanded",o)});
+$$("a",menu).forEach(function(a){a.addEventListener("click",function(){menu.classList.remove("open");bg.setAttribute("aria-expanded","false")})});
+/* count-up stats */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+var el=e.target,n=+el.dataset.n,s=el.dataset.s||"",t0=null,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(reduce){el.textContent=n.toLocaleString()+s;return}
+(function f(t){t0=t0||t;var p=Math.min((t-t0)/1400,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString()+s;if(p<1)requestAnimationFrame(f)})(performance.now())})},{threshold:.5});
+$$("[data-n]").forEach(function(el){io.observe(el)});
+/* testimonial slider */
+var track=$("#track"),slides=$$(".slide",track),dots=$("#dots"),i=0,timer;
+slides.forEach(function(_,k){var b=document.createElement("button");b.setAttribute("aria-label","Review "+(k+1));b.onclick=function(){go(k,true)};dots.appendChild(b)});
+function go(k,user){i=(k+slides.length)%slides.length;track.style.transform="translateX("+(document.dir==="rtl"?"":"-")+i*100+"%)";
+$$("button",dots).forEach(function(b,j){b.setAttribute("aria-current",j===i)});if(user)restart()}
+function restart(){clearInterval(timer);timer=setInterval(function(){go(i+1)},6000)}
+$("#prev").onclick=function(){go(i-1,true)};$("#next").onclick=function(){go(i+1,true)};
+go(0);restart();
+/* FAQ: one open at a time */
+var ds=$$("details");ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)ds.forEach(function(o){if(o!==d)o.open=false})})});
+/* booking form validation */
+var form=$("#form"),dt=$("#date");dt.min=new Date().toISOString().split("T")[0];
+function bad(f,m){f.classList.add("bad");f.nextElementSibling.textContent=m;return false}
+function clear(f){f.classList.remove("bad");f.nextElementSibling.textContent=""}
+$$("input,select",form).forEach(function(f){f.addEventListener("input",function(){clear(f)})});
+form.addEventListener("submit",function(e){e.preventDefault();var ok=true,f=form.elements;
+["name","phone","email","svc","date"].forEach(function(k){clear(f[k])});
+if(f.name.value.trim().length<2)ok=bad(f.name,"Enter your full name.");
+if(!/^[+\d][\d\s().-]{6,}$/.test(f.phone.value.trim()))ok=bad(f.phone,"Enter a valid phone number.");
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim()))ok=bad(f.email,"Enter a valid email address.");
+if(!f.svc.value)ok=bad(f.svc,"Choose a treatment.");
+if(!f.date.value)ok=bad(f.date,"Pick a preferred date.");
+if(!ok){var first=$(".bad",form);first&&first.focus();return}
+/* TODO: send to your backend / Fluent Forms / WPForms here */
+$("#okmsg").textContent="Thanks, "+f.name.value.trim().split(" ")[0]+". We’ll call you within one working hour to confirm your "+f.svc.value.toLowerCase()+" visit.";
+$("#fc").classList.add("sent");form.reset()});
+})();
+</script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var fab=$("#cfab"),panel=$("#cpanel"),log=$("#clog"),chips=$("#cchips"),cf=$("#cform"),cin=$("#cin");
+var reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,started=false,flow=null,lead={};
+var MAIN=["Prices","Opening hours","Insurance","Book a visit"];
+var SERV=["Gum disease treatment","Dental implants","Whitening","Check-up and cleaning","Clear aligners","Emergency"];
+var INTENTS=[
+{k:/swell|bleed|fever|knocked|broken|chipped|severe|emergenc|toothache|infection|can.?t (eat|sleep|breathe|swallow)/i,
+ a:"I can’t diagnose problems, but this sounds like it needs a dentist soon. Please call us on (000) 000-0000 and we’ll fit you in the same day.\nIf swelling affects your breathing or swallowing, go to your nearest emergency room right away.",c:["Opening hours","Book a visit"]},
+{k:/price|cost|how much|fee|afford|payment|plan|finance/i,
+ a:"Starting prices:\n• Consultation: $49 (credited to treatment)\n• Gum care programme: $289 per visit\n• Single implant: $1,950, crown included\nYour exact quote comes after your first consultation. Monthly payment plans are available.",c:["Insurance","Book a visit"]},
+{k:/insur|cover|claim/i,
+ a:"Yes, we work with most major insurance providers and can file claims for you. Bring your insurance card to your first visit and we’ll check your cover.",c:["Prices","Book a visit"]},
+{k:/hour|open|close|time|when|saturday|sunday|evening/i,
+ a:"We’re open Monday to Saturday, 8am to 7pm, with early, evening and Saturday appointments. Emergency slots are kept free every day.",c:["Book a visit","Location"]},
+{k:/where|locat|address|park|direction|find you/i,
+ a:"We’re at 123 Main Street, Your City, with free parking on site.",c:["Opening hours","Book a visit"]},
+{k:/implant|missing tooth|replace/i,
+ a:"Implants are permanent replacements that look and work like natural teeth. Placement is usually one visit, then a few months of healing before your final crown. Prices start at $1,950 with the crown included.",c:["Prices","Book a visit"]},
+{k:/gum|periodon|gingiv/i,
+ a:"We offer gentle deep cleaning and laser-assisted gum therapy led by our specialist periodontist, Dr. Amelia Hart. A consultation is the best first step.",c:["Prices","Book a visit"]},
+{k:/whiten|bleach|yellow|stain/i,
+ a:"We offer safe, dentist-supervised whitening that lifts several shades in a single visit.",c:["Prices","Book a visit"]},
+{k:/align|brace|straight|invisalign/i,
+ a:"Clear aligners are nearly invisible and come with digital progress tracking from your phone. We’ll check your suitability at a consultation.",c:["Book a visit"]},
+{k:/hurt|pain|scared|afraid|anxi|nervous|sedat|numb/i,
+ a:"Comfort comes first. We use numbing gel, gentle techniques and local anaesthetic, and sedation is available if you’re anxious.",c:["Book a visit","Prices"]},
+{k:/doctor|dentist|amelia|team|who/i,
+ a:"Dr. Amelia Hart is our specialist periodontist with 15+ years of experience and over 3,000 implants placed. She’s supported by Dr. Rayan Khalid and our hygiene and care team.",c:["Book a visit"]},
+{k:/phone|call|contact|email|whatsapp|number/i,
+ a:"Call (000) 000-0000, or email hello@harbordental.example.",c:["Book a visit"]},
+{k:/^(hi|hello|hey|salam|assalam|good (morning|afternoon|evening))/i,
+ a:"Hello! How can I help you today?",c:MAIN},
+{k:/thank|thanks|shukria/i,
+ a:"You’re welcome! Anything else I can help with?",c:MAIN}
+];
+function add(t,w){var d=document.createElement("div");d.className="msg "+w;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function setChips(a){chips.innerHTML="";(a||[]).forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){send(c)};chips.appendChild(b)})}
+function bot(t,c){setChips([]);var d=add("…","bot typing");setTimeout(function(){d.classList.remove("typing");d.textContent=t;log.scrollTop=log.scrollHeight;setChips(c||MAIN)},reduced?0:450)}
+function fillForm(){var f=document.getElementById("form").elements;
+f.name.value=lead.name;f.phone.value=lead.phone;
+for(var i=0;i<f.svc.options.length;i++){if(f.svc.options[i].text===lead.svc)f.svc.selectedIndex=i}
+close();document.getElementById("book").scrollIntoView({behavior:reduced?"auto":"smooth"});
+f.date.focus({preventScroll:true})}
+function handleFlow(t){
+if(/^cancel|stop|no$/i.test(t)){flow=null;return bot("No problem. What else can I help with?")}
+if(flow==="name"){if(t.length<2)return bot("Please enter your full name.",[]);lead.name=t;flow="phone";return bot("Thanks, "+t.split(" ")[0]+". What’s the best phone number to reach you?",[])}
+if(flow==="phone"){if(!/^[+\d][\d\s().-]{6,}$/.test(t))return bot("That number doesn’t look right. Please enter a valid phone number.",[]);lead.phone=t;flow="svc";return bot("Which treatment are you interested in?",SERV)}
+if(flow==="svc"){var m=SERV.filter(function(x){return x.toLowerCase()===t.toLowerCase()||t.toLowerCase().indexOf(x.split(" ")[0].toLowerCase())>-1})[0];
+if(!m)return bot("Please choose one of the treatments below.",SERV);lead.svc=m;flow=null;
+bot("Great. I’ve filled in your details on the booking form. Pick your preferred date and press “Request appointment” to finish.",MAIN);setTimeout(fillForm,reduced?0:1200)}
+}
+function send(t){t=t.trim();if(!t)return;add(t,"me");setChips([]);
+if(flow)return handleFlow(t);
+if(/book|appoint|visit|schedule|reserve/i.test(t)){flow="name";lead={};return bot("Happy to help you book. What’s your full name?",[])}
+for(var i=0;i<INTENTS.length;i++){if(INTENTS[i].k.test(t))return bot(INTENTS[i].a,INTENTS[i].c)}
+bot("I’m not sure about that one. Our team can answer it directly: call (000) 000-0000 or email us. I can also help with prices, hours, insurance or booking.",MAIN)}
+function open(){panel.classList.add("open");fab.setAttribute("aria-expanded","true");
+if(!started){started=true;add("Hi, I’m the Harbor Dental assistant. Ask me about prices, hours, insurance or treatments, or I can help you book.","bot");setChips(MAIN)}
+cin.focus()}
+function close(){panel.classList.remove("open");fab.setAttribute("aria-expanded","false")}
+fab.onclick=function(){panel.classList.contains("open")?close():open()};
+$("#cclose").onclick=function(){close();fab.focus()};
+panel.addEventListener("keydown",function(e){if(e.key==="Escape"){close();fab.focus()}});
+cf.addEventListener("submit",function(e){e.preventDefault();var v=cin.value;cin.value="";send(v)});
+})();
+</script>
+</body>
+</html>
